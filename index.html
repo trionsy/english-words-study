@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新探索研究生英语 · 单词快刷</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ 顶部栏（可收起） ============ -->
+  <header id="topbar">
+    <div id="topbar-inner">
+      <div class="tb-left">
+        <button id="btn-collapse" class="icon-btn" title="收起/展开导航栏" aria-label="收起/展开导航栏">▾</button>
+        <h1 class="tb-title">单词快刷 <span class="tb-sub">《新探索研究生英语》Words</span></h1>
+      </div>
+      <div class="tb-stats">
+        <span class="stat"><b id="stat-answered">0</b>/<b id="stat-total">0</b> 题</span>
+        <span class="stat">正确率 <b id="stat-acc">--</b></span>
+        <span class="stat wrong-stat">错题 <b id="stat-wrong">0</b></span>
+      </div>
+      <div class="tb-actions">
+        <button id="btn-again" class="btn btn-ghost" title="按当前筛选重新开始一轮">再来一轮</button>
+        <button id="btn-redo-wrong" class="btn btn-ghost" title="只刷错题本">重刷错题</button>
+        <button id="btn-reset" class="btn btn-ghost danger" title="清空进度与错题本">清空进度</button>
+      </div>
+    </div>
+    <!-- 收起后仍然可见的迷你进度条 -->
+    <div id="mini-progress"><div id="mini-bar"></div></div>
+  </header>
+
+  <!-- ============ 筛选面板 ============ -->
+  <nav id="filter-panel">
+    <div class="fp-row">
+      <span class="fp-label">模式</span>
+      <div class="seg" id="mode-seg">
+        <button data-mode="seq" class="on">顺序刷</button>
+        <button data-mode="rand">随机刷</button>
+        <button data-mode="wrong">只看错题</button>
+      </div>
+    </div>
+    <div class="fp-row">
+      <span class="fp-label">题型</span>
+      <div class="seg" id="type-seg">
+        <button data-type="all" class="on">全部题型</button>
+        <button data-type="A">A 选词填空</button>
+        <button data-type="B">B 词义选择</button>
+        <button data-type="C">C 汉译英</button>
+      </div>
+    </div>
+    <div class="fp-row">
+      <span class="fp-label">单元</span>
+      <div id="unit-chips" class="chips"></div>
+      <button id="btn-all-units" class="btn btn-mini">全部单元</button>
+    </div>
+    <div class="fp-row fp-summary">
+      <span id="filter-summary"></span>
+      <span id="saved-hint" class="saved-hint"></span>
+    </div>
+  </nav>
+
+  <!-- ============ 主进度条 ============ -->
+  <div id="progress-wrap">
+    <div id="progress-bar"><div id="progress-fill"></div></div>
+    <div id="progress-text">第 1 题 / 共 0 题</div>
+  </div>
+
+  <!-- ============ 题目区 ============ -->
+  <main id="quiz-area">
+    <section id="card" class="card">
+      <div class="card-head">
+        <span id="q-tags" class="tags"></span>
+        <span id="q-status" class="q-status"></span>
+      </div>
+      <div id="q-body"><!-- 题干渲染 --></div>
+      <div id="options" class="options"><!-- 选项渲染 --></div>
+      <!-- 独立可滚动解析框 -->
+      <div id="explain-box" class="explain hidden">
+        <div class="explain-title" id="explain-title">解析</div>
+        <div class="explain-content" id="explain-content"></div>
+      </div>
+      <div class="card-foot">
+        <button id="btn-next" class="btn btn-primary hidden">下一题 →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 错题本 ============ -->
+  <section id="wrongbook" class="card hidden">
+    <h2 class="wb-title">错题本 <span id="wb-count"></span></h2>
+    <div id="wb-list" class="wb-list"></div>
+    <div class="wb-actions">
+      <button id="btn-wb-redo" class="btn btn-primary">重刷这些错题</button>
+      <button id="btn-wb-clear" class="btn btn-ghost danger">清掉错题本</button>
+    </div>
+  </section>
+
+  <!-- ============ 完成页 ============ -->
+  <section id="done-page" class="card hidden">
+    <h2>🎉 本轮完成！</h2>
+    <p id="done-summary"></p>
+    <div class="done-actions">
+      <button id="btn-done-again" class="btn btn-primary">再来一轮</button>
+      <button id="btn-done-wrong" class="btn btn-ghost">重刷错题（<span id="done-wrong-n">0</span> 题）</button>
+    </div>
+  </section>
+
+  <footer id="footer">《新探索研究生英语》单词表 · 纯静态本地页面 · 进度与错题本保存在浏览器 localStorage</footer>
+</div>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
